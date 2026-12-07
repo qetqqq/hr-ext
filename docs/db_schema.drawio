@@ -1,0 +1,51 @@
+<mxfile host="app.diagrams.net" modified="2026-12-07T14:00:00.000Z" agent="Mozilla/5.0" version="24.7.17" type="device">
+  <diagram id="hr-ext-schema" name="DB Schema">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- organizations -->
+        <mxCell id="org" value="organizations&#xa;---&#xa;id (PK)&#xa;name&#xa;comment" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="220" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- departments -->
+        <mxCell id="dept" value="departments&#xa;---&#xa;id (PK)&#xa;organization_id (FK)&#xa;parent_id (FK)&#xa;name&#xa;comment" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="360" y="60" width="230" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- positions -->
+        <mxCell id="pos" value="positions&#xa;---&#xa;id (PK)&#xa;name" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="680" y="60" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- employees -->
+        <mxCell id="emp" value="employees&#xa;---&#xa;id (PK)&#xa;last_name&#xa;first_name&#xa;middle_name&#xa;birth_date&#xa;passport_series&#xa;passport_number&#xa;passport_issued_by&#xa;passport_issued_date&#xa;passport_division_code&#xa;registration_address" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="60" y="270" width="250" height="250" as="geometry" />
+        </mxCell>
+
+        <!-- files -->
+        <mxCell id="files" value="files&#xa;---&#xa;id (PK)&#xa;employee_id (FK)&#xa;name&#xa;file_path&#xa;created_at" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="380" y="270" width="220" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- hr_operations -->
+        <mxCell id="hr_ops" value="hr_operations&#xa;---&#xa;id (PK)&#xa;employee_id (FK)&#xa;department_id (FK)&#xa;position_id (FK)&#xa;operation_type&#xa;salary&#xa;operation_date" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="680" y="270" width="240" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- users -->
+        <mxCell id="users" value="users&#xa;---&#xa;id (PK)&#xa;last_name&#xa;first_name&#xa;middle_name&#xa;login&#xa;password_hash&#xa;role" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="60" y="570" width="220" height="170" as="geometry" />
+        </mxCell>
+
+        <!-- history -->
+        <mxCell id="hist" value="history&#xa;---&#xa;id (PK)&#xa;entity_type&#xa;entity_id&#xa;user_id (FK)&#xa;changed_fields&#xa;changed_at" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="380" y="570" width="240" height="160" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
